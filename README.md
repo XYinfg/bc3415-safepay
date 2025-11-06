@@ -248,66 +248,6 @@ cd rag-service && pytest
 pytest --cov=app tests/
 ```
 
-## Development Stages
-
-### ✅ Stage 1: Foundation & Infrastructure (COMPLETED)
-- [x] Project structure
-- [x] Docker Compose (Postgres + pgvector + Redis)
-- [x] Database schema (9 tables with indexes and triggers)
-- [x] Alembic migrations setup
-- [x] Configuration files (policy.yaml, .env)
-- [x] Seed data (5 users, 18 beneficiaries, 200 payments, CoP registry)
-- [x] Comprehensive README
-
-### ✅ Stage 2: Core Backend - Decision Orchestrator (COMPLETED)
-- [x] Feature derivation (z-scores, device tracking, memo scanning)
-- [x] Vendor adapter mocks (Falcon, Actimize, Featurespace, Visa AA, MC DI, Device Intel)
-- [x] CoP proxy with Jaro-Winkler fuzzy matching
-- [x] Decision aggregation logic (combining vendor signals)
-- [x] Intervention Engine (policy-as-config YAML)
-- [x] Full test suite (5 scenarios validated)
-
-### ✅ Stage 3: BFF API Layer & Payment Endpoints (COMPLETED)
-- [x] POST /api/v1/payments/quote (with risk assessment)
-- [x] POST /api/v1/payments/execute (with idempotency)
-- [x] POST /api/v1/events/client (telemetry)
-- [x] Pydantic schemas for validation
-- [x] Database persistence (payments, risk_events, audit_log)
-
-### ✅ Stage 4: RAG Copilot Service (STUB IMPLEMENTED)
-- [x] POST /api/v1/copilot/ask (stub with 3 sample answers)
-- [~] Corpus curation (stub data for reimbursement, CoP, scam detection)
-- [ ] Full RAG implementation (embeddings, hybrid retrieval) - TODO for production
-- [ ] Ingestion CLI - TODO
-- [ ] Vector search with pgvector - TODO
-
-### ✅ Stage 5: Frontend Components & UX (COMPLETED)
-**Fully Implemented:**
-- [x] Next.js app initialization with TypeScript + Tailwind
-- [x] PaymentForm component with form validation
-- [x] WarningCard with risk visualization
-- [x] CoolOffTimer (120s countdown)
-- [x] CallBackModal for phone verification
-- [x] CopilotPanel with Q&A interface
-- [x] Integration with BFF API (React Query)
-- [x] Three demo scenarios (normal, medium, high risk)
-- [x] Responsive design with Tailwind CSS
-
-**Access the app at:** http://localhost:3000
-
-See `/FRONTEND_GUIDE.md` for detailed component specifications
-
-### ✅ Stage 6: Integration, Testing & Demo Preparation (COMPLETE)
-- [x] Decision Orchestrator test suite (5 scenarios passing)
-- [x] API test script (test_api.sh)
-- [x] End-to-end payment flow working
-- [x] Three demo scenarios accessible via web interface
-- [x] Frontend-backend integration verified
-- [ ] Automated E2E tests - TODO for production
-- [ ] Metrics dashboard - TODO for production
-- [ ] Production Docker compose - TODO for deployment
-- [ ] Demo video/screenshots - TODO for pitch
-
 ## Key Features
 
 ### Risk Assessment
@@ -350,11 +290,6 @@ docker compose logs postgres
 docker compose restart postgres
 ```
 
-### Port Conflicts
-If ports 5432, 6379, 8000, 8001, or 3000 are in use:
-1. Stop conflicting services
-2. Or modify ports in `docker-compose.yml` and `.env`
-
 ### Seed Script Fails
 ```bash
 # Ensure you're in the correct directory
@@ -367,17 +302,7 @@ docker compose exec postgres psql -U safepay -d safepay -c "SELECT 1;"
 python3 seed.py
 ```
 
-## License
-
-Proprietary - SafePay Copilot MVP
-
-## Support
-
-For issues or questions, contact the development team.
-
 ---
-
-**Status:** Stages 1-5 Complete ✅ | Full-stack demo ready | Frontend + Backend operational
 
 **Demo Access:**
 - **Web App**: http://localhost:3000
