@@ -1,0 +1,23 @@
+{
+  "name": "safepay-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "web",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:bff\" \"npm run dev:rag\"",
+    "dev:web": "cd web && npm run dev",
+    "dev:bff": "cd bff && uvicorn app.main:app --reload --port 8000",
+    "dev:rag": "cd rag-service && uvicorn app.main:app --reload --port 8001",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d",
+    "db:migrate": "cd bff && alembic upgrade head",
+    "db:seed": "cd db/seeds && python seed.py"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

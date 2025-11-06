@@ -1,0 +1,51 @@
+version: "2025.11.0"
+
+thresholds:
+  high: 0.75
+  medium: 0.45
+
+triggers:
+  # HIGH risk: show strong warning + cool-off default
+  - when:
+      tier: "HIGH"
+    message_id: "TYP_GENERIC_STRONG"
+    ctas:
+      - "COOL_OFF_120S"
+      - "CALL_BACK"
+      - "PROCEED_ANYWAY"
+
+  # MEDIUM + new payee + CoP no-match → treat as HIGH
+  - when:
+      tier: "MEDIUM"
+      reasons_all:
+        - "NEW_PAYEE"
+        - "COP_NO_MATCH"
+    message_id: "TYP_NEWPAYEE_COP"
+    ctas:
+      - "COOL_OFF_120S"
+      - "CALL_BACK"
+      - "PROCEED_ANYWAY"
+
+  # MEDIUM (other) → gentle warning
+  - when:
+      tier: "MEDIUM"
+    message_id: "TYP_GENERIC_GENTLE"
+    ctas:
+      - "CALL_BACK"
+      - "PROCEED_ANYWAY"
+
+messages:
+  TYP_GENERIC_STRONG:
+    title: "This transfer looks risky."
+    body: "It's unusual for your activity and may fit known scam patterns."
+    chips_from_reasons: true
+
+  TYP_NEWPAYEE_COP:
+    title: "Details don't match the payee's account."
+    body: "Name mismatch for a brand-new payee is a common scam indicator."
+    chips_from_reasons: true
+
+  TYP_GENERIC_GENTLE:
+    title: "Please double-check before sending."
+    body: "Some details are atypical for you. Consider calling the payee using a trusted number."
+    chips_from_reasons: true
